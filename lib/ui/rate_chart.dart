@@ -21,6 +21,8 @@ class RateChart extends StatelessWidget {
     final high = values.reduce((a, b) => a > b ? a : b);
     // Ровный ряд иначе дал бы ось нулевой высоты.
     final pad = high > low ? (high - low) * 0.15 : (high == 0 ? 1.0 : high * 0.01);
+    // Общий шаг: линии сетки должны совпадать с подписями.
+    final step = (high - low + 2 * pad) / 4;
     final digits = digitsFor(high);
     final width = x(points.last) < 1 ? 1.0 : x(points.last);
     final labels = TextStyle(fontSize: 11, color: colors.onSurfaceVariant);
@@ -33,6 +35,7 @@ class RateChart extends StatelessWidget {
         maxY: high + pad,
         gridData: FlGridData(
           drawVerticalLine: false,
+          horizontalInterval: step,
           getDrawingHorizontalLine: (_) =>
               FlLine(color: colors.outlineVariant, strokeWidth: 0.6),
         ),
@@ -44,7 +47,7 @@ class RateChart extends StatelessWidget {
             sideTitles: SideTitles(
               showTitles: true,
               reservedSize: 62,
-              interval: (high - low + 2 * pad) / 4,
+              interval: step,
               minIncluded: false,
               maxIncluded: false,
               getTitlesWidget: (value, _) =>
