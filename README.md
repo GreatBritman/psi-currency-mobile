@@ -1,17 +1,28 @@
-# psi_currency_mobile
+# Курс валют
 
-A new Flutter project.
+Лабораторная работа №4 по PSI (семинары), Британ Д., гр. TI-235.
 
-## Getting Started
+Android-приложение на Flutter: конвертер по официальному курсу Национального банка
+Молдовы и сравнение курса пары за неделю и за месяц. Отчёт — [REPORT.md](REPORT.md).
 
-This project is a starting point for a Flutter application.
+## Запуск
 
-A few resources to get you started if this is your first Flutter project:
+Нужны Flutter 3.47+ и устройство или эмулятор Android.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Тесты
+
+```powershell
+flutter test
+```
+
+## Проверка без сети
+
+1. Запустить приложение с сетью и дождаться загрузки.
+2. Включить режим полёта: `adb shell cmd connectivity airplane-mode enable`.
+3. Закрыть и снова открыть приложение: данные на месте, видна их дата.
+4. Выключить режим полёта: `adb shell cmd connectivity airplane-mode disable`.
