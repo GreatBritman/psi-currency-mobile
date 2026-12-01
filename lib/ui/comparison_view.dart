@@ -33,7 +33,14 @@ class ComparisonView extends StatelessWidget {
               ),
             )
           else ...[
-            SizedBox(height: 220, child: RateChart(points)),
+            SizedBox(
+              height: 220,
+              // Поле справа, чтобы подпись последней даты не обрезалась.
+              child: Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: RateChart(points),
+              ),
+            ),
             const SizedBox(height: 12),
             Text(
               '${formatDate(points.first.date)} – ${formatDate(points.last.date)}, '
